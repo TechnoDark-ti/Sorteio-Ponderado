@@ -1,5 +1,8 @@
 FROM tobix/pywine:3.11
 
+# Remove o UPX para economizar RAM e evitar erros de compressão/falsos positivos
+RUN rm -f /usr/bin/upx /usr/local/bin/upx /root/.wine/drive_c/Python/Scripts/upx.exe || true
+
 WORKDIR /app
 
 COPY requirements.txt .
@@ -7,4 +10,4 @@ RUN wine pip install --no-cache-dir -r requirements.txt
 
 COPY main.py .
 
-CMD ["sh", "-c", "wine flet pack main.py --name SorteadorProporcional --yes && mkdir -p /output && cp dist/SorteadorProporcional.exe /output/"]
+CMD ["sh", "-c", "wine flet pack main.py --name SorteadorProporcional --yes || true; if [ -f dist/SorteadorProporcional.exe ]; then mkdir -p /output && cp dist/SorteadorProporcional.exe /output/ && echo '>>> EXE copiado com sucesso para /output'; else echo '>>> ERRO: SorteadorProporcional.exe nao foi gerado.' && exit 1; fi"]
