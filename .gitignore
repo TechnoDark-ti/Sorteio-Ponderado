@@ -224,3 +224,10 @@ lib64/*
 share/*
 lib64
 dist/
+
+#Diretórios para exportação de arquivos executáveis
+dist_out/*
+
+#Arquivos exportados
+*.exe
+*.appimage
