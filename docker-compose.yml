@@ -1,0 +1,14 @@
+services:
+  build-linux:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.linux
+    volumes:
+      - ./dist_out:/output
+
+  build-windows:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.windows
+    volumes:
+      - ./dist_out:/output
